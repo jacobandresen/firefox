@@ -412,7 +412,9 @@ bin/libfreebl_64int_3.so
 
 ; [ Ping Sender ]
 ;
+#if defined(MOZ_TELEMETRY_REPORTING) || !defined(MOZ_WIDGET_GTK)
 @BINPATH@/pingsender@BIN_SUFFIX@
+#endif
 
 ; [ Native Messaging Host Proxy ]
 ;

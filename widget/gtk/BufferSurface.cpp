@@ -18,6 +18,7 @@
 #include "GLContextProvider.h"
 #include "ScopedGLHelpers.h"
 #include "mozilla/widget/DMABufDevice.h"
+#include "WidgetUtilsGtk.h"
 
 using namespace mozilla;
 using namespace mozilla::widget;

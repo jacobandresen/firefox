@@ -6,9 +6,8 @@ include("/ipc/chromium/chromium-config.mozbuild")
 
 FINAL_LIBRARY = "xul"
 
-DIRS = [
-    "pingsender",
-]
+if CONFIG["MOZ_TELEMETRY_REPORTING"] or CONFIG["OS_TARGET"] != "Linux":
+    DIRS += ["pingsender"]
 
 DEFINES["MOZ_APP_VERSION"] = '"%s"' % CONFIG["MOZ_APP_VERSION"]
 

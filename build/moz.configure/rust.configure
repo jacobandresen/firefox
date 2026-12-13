@@ -1012,8 +1012,14 @@ set_config("RUST_PGO_LDFLAGS", rust_pgo_ldflags)
 # cross-language LTO.
 # Never enable when sancov is enabled to work around https://github.com/rust-lang/rust/issues/90300.
 # Never enable when coverage is enabled to work around https://github.com/rust-lang/rust/issues/90045.
+option(
+    "--disable-rust-lto",
+    help="Do not link Rust libraries with LTO (needs much less memory)",
+)
+
 rust_lto_eligible = (
-    ~developer_options
+    depends("--enable-rust-lto")(lambda value: bool(value))
+    & ~developer_options
     & ~debug_rust
     & ~lto.rust_lto
     & ~rust_sancov_flags
